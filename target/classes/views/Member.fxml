@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.ijse.platinumfitness.controller.MemberController"
+            prefWidth="1100" prefHeight="700"
+            style="-fx-background-color: #F3F4F6;">
+
+    <top>
+        <VBox spacing="5" style="-fx-background-color: #111827;">
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+            <Label text="MEMBER MANAGEMENT"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Manage Gym Members"
+                   style="-fx-font-size: 13px; -fx-text-fill: #D1D5DB;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <Label text="Member Details"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="15" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="16"/>
+                    <ColumnConstraints percentWidth="34"/>
+                    <ColumnConstraints percentWidth="16"/>
+                    <ColumnConstraints percentWidth="34"/>
+                </columnConstraints>
+
+                <Label text="Member ID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="memberIdTextField" promptText="Enter Member ID"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Trainer ID" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="trainerIdTextField" promptText="Enter Trainer ID"
+                           GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Full Name" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="fullNameTextField" promptText="Enter Full Name"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Phone" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="phoneTextField" promptText="Enter Phone Number"
+                           GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Address" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="addressTextField" promptText="Enter Address"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Date of Birth" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="dateOfBirthPicker"
+                           promptText="YYYY-MM-DD"
+                           GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                <Label text="Gender" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="genderComboBox" promptText="Select Gender"
+                          maxWidth="Infinity"
+                          GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Start Date" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                <TextField fx:id="membershipStartDatePicker"
+                           promptText="YYYY-MM-DD"
+                           GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                <Label text="Expiry Date" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="membershipExpiryDatePicker"
+                           promptText="YYYY-MM-DD"
+                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="Add Member" onAction="#clickSaveMemberBtn"/>
+                <Button text="Update Member" onAction="#clickUpdateMemberBtn"/>
+                <Button text="Delete Member" onAction="#clickDeleteMemberBtn"/>
+                <Button text="Clear" onAction="#clickResetBtn"/>
+                <Button text="Refresh" onAction="#clickRefreshBtn"/>
+            </HBox>
+
+            <Label text="Member List"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <TableView fx:id="memberTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colMemberId" text="Member ID" prefWidth="90"/>
+                    <TableColumn fx:id="colTrainerId" text="Trainer ID" prefWidth="90"/>
+                    <TableColumn fx:id="colFullName" text="Full Name" prefWidth="140"/>
+                    <TableColumn fx:id="colPhone" text="Phone" prefWidth="110"/>
+                    <TableColumn fx:id="colAddress" text="Address" prefWidth="120"/>
+                    <TableColumn fx:id="colDateOfBirth" text="Date of Birth" prefWidth="110"/>
+                    <TableColumn fx:id="colGender" text="Gender" prefWidth="80"/>
+                    <TableColumn fx:id="colStartDate" text="Start Date" prefWidth="110"/>
+                    <TableColumn fx:id="colExpiryDate" text="Expiry Date" prefWidth="110"/>
+                    <TableColumn fx:id="colRefNo" text="Ref No" prefWidth="80"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>

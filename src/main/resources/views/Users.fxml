@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.ijse.platinumfitness.controller.UsersController"
+            style="-fx-background-color: #F3F4F6;">
+
+    <top>
+        <VBox spacing="8"
+              style="-fx-background-color: #111827;">
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <Label text="USER MANAGEMENT"
+                   style="-fx-font-size: 25px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Manage System Users"
+                   style="-fx-text-fill: #D1D5DB;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="18">
+            <padding>
+                <Insets top="25" right="25" bottom="25" left="25"/>
+            </padding>
+
+            <Label text="User Details"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #111827;"/>
+
+            <GridPane hgap="15" vgap="15">
+
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="18"/>
+                    <ColumnConstraints percentWidth="32"/>
+                    <ColumnConstraints percentWidth="18"/>
+                    <ColumnConstraints percentWidth="32"/>
+                </columnConstraints>
+
+                <Label text="Full Name:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="fullNameField"
+                           promptText="Enter full name"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Username:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="2"/>
+
+                <TextField fx:id="usernameField"
+                           promptText="Enter username"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="3"/>
+
+                <Label text="Password:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <PasswordField fx:id="passwordField"
+                               promptText="Enter password"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="1"/>
+
+                <Label text="Role:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="2"/>
+
+                <ComboBox fx:id="roleComboBox"
+                          promptText="Select role"
+                          maxWidth="Infinity"
+                          GridPane.rowIndex="1"
+                          GridPane.columnIndex="3"/>
+
+                <Label text="Status:"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="statusComboBox"
+                          promptText="Select status"
+                          maxWidth="Infinity"
+                          GridPane.rowIndex="2"
+                          GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+                <HBox spacing="10">
+                    <Button text="Add User" onAction="#clickAddUserBtn"/>
+                    <Button text="Update User" onAction="#clickUpdateUserBtn"/>
+                    <Button text="Delete User" onAction="#clickDeleteUserBtn"/>
+                    <Button text="Clear" onAction="#clickClearBtn"/>
+                    <Button text="Refresh" onAction="#clickRefreshBtn"/>
+                 </HBox>
+
+            <Label text="User List"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #111827;"/>
+
+            <TableView fx:id="userTable"
+                       VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: white;
+                              -fx-border-color: #D1D5DB;
+                              -fx-border-radius: 5;">
+
+                <columns>
+                    <TableColumn fx:id="colUserId"
+                                 text="User ID"
+                                 prefWidth="90"/>
+
+                    <TableColumn fx:id="colFullName"
+                                 text="Full Name"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="colUsername"
+                                 text="Username"
+                                 prefWidth="160"/>
+
+                    <TableColumn fx:id="colRole"
+                                 text="Role"
+                                 prefWidth="160"/>
+
+                    <TableColumn fx:id="colStatus"
+                                 text="Status"
+                                 prefWidth="120"/>
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

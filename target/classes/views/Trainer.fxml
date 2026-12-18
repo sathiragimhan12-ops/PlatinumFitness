@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.ijse.platinumfitness.controller.TrainerController"
+            style="-fx-background-color: #F3F4F6;">
+
+    <top>
+        <VBox spacing="8" style="-fx-background-color: #111827;">
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+            <Label text="TRAINER MANAGEMENT"
+                   style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Manage Gym Trainers"
+                   style="-fx-text-fill: #D1D5DB;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="18">
+            <padding>
+                <Insets top="25" right="25" bottom="25" left="25"/>
+            </padding>
+
+            <Label text="Trainer Details"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="15" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="18"/>
+                    <ColumnConstraints percentWidth="32"/>
+                    <ColumnConstraints percentWidth="18"/>
+                    <ColumnConstraints percentWidth="32"/>
+                </columnConstraints>
+
+                <Label text="Trainer ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="trainerIdTextField"
+                           promptText="Enter Trainer ID"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Full Name:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="fullNameTextField"
+                           promptText="Enter Full Name"
+                           GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Phone:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="phoneTextField"
+                           promptText="Enter Phone Number"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Address:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="addressTextField"
+                           promptText="Enter Address"
+                           GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Gender:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="genderComboBox"
+                          promptText="Select Gender"
+                          maxWidth="Infinity"
+                          GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Specialization:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="specializationTextField"
+                           promptText="Enter Specialization"
+                           GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="Save" onAction="#clickSaveTrainerBtn"/>
+                <Button text="Update" onAction="#clickUpdateTrainerBtn"/>
+                <Button text="Delete" onAction="#clickDeleteTrainerBtn"/>
+                <Button text="Reset" onAction="#clickResetBtn"/>
+            </HBox>
+
+            <Label text="Trainer List"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <TableView fx:id="trainerTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colTrainerId" text="Trainer ID" prefWidth="120"/>
+                    <TableColumn fx:id="colFullName" text="Full Name" prefWidth="180"/>
+                    <TableColumn fx:id="colPhone" text="Phone" prefWidth="130"/>
+                    <TableColumn fx:id="colAddress" text="Address" prefWidth="180"/>
+                    <TableColumn fx:id="colGender" text="Gender" prefWidth="100"/>
+                    <TableColumn fx:id="colSpecialization" text="Specialization" prefWidth="180"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,150 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="root"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.ijse.platinumfitness.controller.LayoutController">
+
+    <left>
+        <VBox fx:id="sidebar"
+              prefWidth="250"
+              spacing="20">
+
+            <padding>
+                <Insets top="30" right="15" bottom="20" left="15"/>
+            </padding>
+
+            <Label text="PLATINUM FITNESS"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <Separator/>
+
+            <Button text="Dashboard" maxWidth="Infinity"
+                    onAction="#clickDashboardBtn"/>
+
+            <Button text="Members" maxWidth="Infinity"
+                    onAction="#clickMemberBtn"/>
+
+            <Button text="Trainers" maxWidth="Infinity"
+                    onAction="#clickTrainerBtn"/>
+
+            <Button text="Membership Plans" maxWidth="Infinity"
+                    onAction="#clickMembershipPlansBtn"/>
+
+            <Button text="Registration &amp; Renewal" maxWidth="Infinity"
+                    onAction="#clickRegistrationBtn"/>
+
+            <Button text="Payments" maxWidth="Infinity"
+                    onAction="#clickPaymentsBtn"/>
+
+            <Button text="Attendance" maxWidth="Infinity"
+                    onAction="#clickAttendanceBtn"/>
+
+            <Button text="Reports" maxWidth="Infinity"
+                    onAction="#clickReportsBtn"/>
+
+            <Button text="Users" maxWidth="Infinity"
+                    onAction="#clickUsersBtn"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Logout"
+                    maxWidth="Infinity"
+                    onAction="#clickLogoutBtn"/>
+
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="25"
+              style="-fx-background-color: #111827;"
+              maxWidth="Infinity">
+
+            <padding>
+                <Insets top="35" right="35" bottom="30" left="35"/>
+            </padding>
+
+            <Label text="Dashboard"
+                   style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+
+            <Label text="Welcome to Platinum Fitness Gym Management System"/>
+
+            <HBox spacing="20" maxWidth="Infinity">
+
+                <VBox fx:id="membersCard"
+                      spacing="15"
+                      prefWidth="350"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS">
+
+                    <padding>
+                        <Insets top="25" right="20" bottom="25" left="20"/>
+                    </padding>
+
+                    <Label text="Total Members"/>
+                    <Label fx:id="totalMembersLabel" text="250"/>
+
+                </VBox>
+
+                <VBox fx:id="activeCard"
+                      spacing="15"
+                      prefWidth="350"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS">
+
+                    <padding>
+                        <Insets top="25" right="20" bottom="25" left="20"/>
+                    </padding>
+
+                    <Label text="Active Members"/>
+                    <Label fx:id="activeMembersLabel" text="180"/>
+
+                </VBox>
+
+            </HBox>
+
+            <HBox spacing="20" maxWidth="Infinity">
+
+                <VBox fx:id="attendanceCard"
+                      spacing="15"
+                      prefWidth="350"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS">
+
+                    <padding>
+                        <Insets top="25" right="20" bottom="25" left="20"/>
+                    </padding>
+
+                    <Label text="Today's Attendance"/>
+                    <Label fx:id="attendanceLabel" text="45"/>
+
+                </VBox>
+
+                <VBox fx:id="revenueCard"
+                      spacing="15"
+                      prefWidth="350"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS">
+
+                    <padding>
+                        <Insets top="25" right="20" bottom="25" left="20"/>
+                    </padding>
+
+                    <Label text="Monthly Revenue"/>
+                    <Label fx:id="revenueLabel" text="Rs. 150,000"/>
+
+                </VBox>
+
+            </HBox>
+
+            <Label text="Quick Overview"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <Label text="Manage your gym activities easily from this dashboard."/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

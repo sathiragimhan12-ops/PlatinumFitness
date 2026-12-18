@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/24"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.ijse.platinumfitness.controller.ReportsController"
+            style="-fx-background-color: #111827;">
+
+    <top>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="25" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <Label text="Reports Management"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+            <Label text="View and generate gym reports"
+                   style="-fx-font-size: 14px; -fx-text-fill: #9CA3AF;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="10" right="25" bottom="25" left="25"/>
+            </padding>
+
+            <HBox spacing="15">
+
+                <VBox spacing="12" prefWidth="250"
+                      style="-fx-background-color: #1F2937; -fx-background-radius: 10;">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <Label text="Daily Attendance"
+                           style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+                    <Button text="View Report"
+                            onAction="#clickDailyAttendanceBtn"
+                            maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox spacing="12" prefWidth="250"
+                      style="-fx-background-color: #1F2937; -fx-background-radius: 10;">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <Label text="Monthly Attendance"
+                           style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+                    <Button text="View Report"
+                            onAction="#clickMonthlyAttendanceBtn"
+                            maxWidth="Infinity"/>
+                </VBox>
+
+            </HBox>
+
+            <HBox spacing="15">
+
+                <VBox spacing="12" prefWidth="250"
+                      style="-fx-background-color: #1F2937; -fx-background-radius: 10;">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <Label text="Member Report"
+                           style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+                    <Button text="View Report"
+                            onAction="#clickMemberReportBtn"
+                            maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox spacing="12" prefWidth="250"
+                      style="-fx-background-color: #1F2937; -fx-background-radius: 10;">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <Label text="Payment Report"
+                           style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+                    <Button text="View Report"
+                            onAction="#clickPaymentReportBtn"
+                            maxWidth="Infinity"/>
+                </VBox>
+
+            </HBox>
+
+            <VBox spacing="12" prefWidth="250" maxWidth="250"
+                     style="-fx-background-color: #1F2937; -fx-background-radius: 10;">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                <Label text="Monthly Revenue"
+                       style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+                <Button text="View Report"
+                         onAction="#clickRevenueReportBtn"
+                         prefWidth="210"
+                         maxWidth="210"/>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/24.0.2"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.ijse.platinumfitness.controller.RegistrationController"
+            prefWidth="1000.0" prefHeight="650.0"
+            style="-fx-background-color: #F3F4F6;">
+
+    <top>
+        <VBox spacing="5" style="-fx-background-color: #111827;">
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <Label text="REGISTRATION &amp; RENEWAL"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+            <Label text="Manage Membership Registration and Renewal"
+                   style="-fx-font-size: 13px; -fx-text-fill: #D1D5DB;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="18">
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <Label text="Membership Details"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+
+            <GridPane hgap="15" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="16"/>
+                    <ColumnConstraints percentWidth="34"/>
+                    <ColumnConstraints percentWidth="16"/>
+                    <ColumnConstraints percentWidth="34"/>
+                </columnConstraints>
+
+                <Label text="Select Member:"
+                       GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="memberComboBox"
+                          promptText="Select Member"
+                          maxWidth="Infinity"
+                          GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Membership Plan:"
+                       GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="planComboBox"
+                          promptText="Select Plan"
+                          maxWidth="Infinity"
+                          GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                <Label text="Start Date:"
+                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="startDatePicker"
+                           promptText="YYYY-MM-DD"
+                           maxWidth="Infinity"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Expiry Date:"
+                       GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <TextField fx:id="expiryDatePicker"
+                           promptText="YYYY-MM-DD"
+                           maxWidth="Infinity"
+                           GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                <Label text="Fee:"
+                       GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="feeTextField"
+                           promptText="Membership Fee"
+                           GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Payment Method:"
+                       GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                <ComboBox fx:id="paymentMethodComboBox"
+                          promptText="Select Payment Method"
+                          maxWidth="Infinity"
+                          GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+                <Label text="Receipt Number:"
+                       GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="receiptNoTextField"
+                           promptText="Enter Receipt Number"
+                           GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="Register"
+                        onAction="#clickRegisterBtn"/>
+                <Button text="Renew"
+                        onAction="#clickRenewBtn"/>
+                <Button text="Reset"
+                        onAction="#clickResetBtn"/>
+            </HBox>
+
+            <Label text="Membership Records"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+
+            <TableView fx:id="registrationTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colMembershipId"
+                                 text="Membership ID" prefWidth="130"/>
+                    <TableColumn fx:id="colMemberId"
+                                 text="Member ID" prefWidth="120"/>
+                    <TableColumn fx:id="colPlanId"
+                                 text="Plan ID" prefWidth="100"/>
+                    <TableColumn fx:id="colStartDate"
+                                 text="Start Date" prefWidth="130"/>
+                    <TableColumn fx:id="colExpiryDate"
+                                 text="Expiry Date" prefWidth="130"/>
+                    <TableColumn fx:id="colFee"
+                                 text="Fee" prefWidth="100"/>
+                    <TableColumn fx:id="colStatus"
+                                 text="Status" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>

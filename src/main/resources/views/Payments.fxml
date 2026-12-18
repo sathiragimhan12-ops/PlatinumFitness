@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/24"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.ijse.platinumfitness.controller.PaymentController"
+            prefWidth="900.0"
+            prefHeight="600.0"
+            style="-fx-background-color: #111827;">
+
+    <top>
+        <VBox spacing="15">
+         <padding>
+              <Insets top="20" right="20" bottom="20" left="20"/>
+         </padding>
+            <Label text="Payments"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+            <HBox spacing="10">
+                <TextField fx:id="searchTextField"
+                           promptText="Search by Member ID or Receipt No"
+                           prefWidth="350"/>
+
+                <Button text="Search"
+                        onAction="#clickSearchBtn"/>
+
+                <Button text="Refresh"
+                        onAction="#clickRefreshBtn"/>
+                
+                <Button text="View Receipt"
+                        onAction="#clickViewReceiptBtn"/>
+                
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="paymentTable">
+            <columns>
+                <TableColumn fx:id="colPaymentId"
+                             text="Payment ID"
+                             prefWidth="90"/>
+
+                <TableColumn fx:id="colMemberId"
+                             text="Member ID"
+                             prefWidth="100"/>
+
+                <TableColumn fx:id="colAmount"
+                             text="Amount"
+                             prefWidth="110"/>
+
+                <TableColumn fx:id="colMethod"
+                             text="Payment Method"
+                             prefWidth="130"/>
+
+                <TableColumn fx:id="colDate"
+                             text="Payment Date"
+                             prefWidth="150"/>
+
+                <TableColumn fx:id="colReceipt"
+                             text="Receipt No"
+                             prefWidth="120"/>
+            </columns>
+        </TableView>
+    </center>
+
+</BorderPane>
